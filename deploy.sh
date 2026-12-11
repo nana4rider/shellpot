@@ -68,7 +68,6 @@ trap on_exit EXIT
 function update_repositories {
     local repositories=(
         "dockyard"
-        "monitoring"
         "nana4-net"
         "shellpot"
     )
