@@ -10,12 +10,13 @@ trap catch ERR
 
 SOURCE_DIR=$HOME
 LOCAL_TMP="/tmp/backup-home.tar.gz"
-EXCLUDE_DIRS=(
+EXCLUDE_PATTERNS=(
     "repository"
-    "data/pocket-id/*.mmdb"
+    "data/pocket-id/cache"
     "data/grafana/plugins"
     "**/node_modules"
     "**/snapshot/*/*.jpg"
+    ".ansible*"
     ".cache"
     ".docker"
 )
@@ -43,8 +44,8 @@ function rotate_backups {
 function create_backup {
     # 除外オプションを作成
     local exclude_args=()
-    for dir in "${EXCLUDE_DIRS[@]}"; do
-        exclude_args+=("--exclude=$dir")
+    for pattern in "${EXCLUDE_PATTERNS[@]}"; do
+        exclude_args+=("--exclude=$pattern")
     done
 
     # rsync でローカル `/tmp` にデータをコピー（ここで除外）
