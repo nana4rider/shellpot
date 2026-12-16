@@ -18,10 +18,12 @@
     "editor.defaultFormatter": "ms-azuretools.vscode-containers"
   },
   "[dotenv]": {
-    "editor.defaultFormatter": "foxundermoon.shell-format"
+    "editor.defaultFormatter": "mkhl.shfmt",
+    "editor.insertSpaces": true
   },
   "[ignore]": {
-    "editor.defaultFormatter": "foxundermoon.shell-format"
+    "editor.defaultFormatter": "mkhl.shfmt",
+    "editor.insertSpaces": true
   },
   "[shellscript]": {
     "editor.defaultFormatter": "mkhl.shfmt",
